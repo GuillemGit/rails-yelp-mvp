@@ -1,0 +1,21 @@
+<h1>New Restaurant</h1>
+
+<%= simple_form_for @restaurant do |form| %>
+  <% if @restaurant.errors.any? %>
+    <div class="alert alert-danger">
+      <ul>
+        <% @restaurant.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form.input :name %>
+  <%= form.input :address %>
+  <%= form.input :category, collection: Restaurant::CATEGORIES, prompt: "Select a category" %>
+  <%= form.input :phone_number %>
+  <%= form.button :submit, "Create Restaurant" %>
+<% end %>
+
+<%= link_to "Back to list", restaurants_path %>

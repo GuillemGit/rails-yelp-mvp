@@ -1,0 +1,27 @@
+<h1><%= @restaurant.name %></h1>
+
+<p>
+  <strong>Address:</strong> <%= @restaurant.address %><br>
+  <strong>Category:</strong> <%= @restaurant.category %><br>
+  <strong>Phone number:</strong> <%= @restaurant.phone_number %>
+</p>
+
+<hr>
+
+<h2>Reviews</h2>
+
+<% if @reviews.any? %>
+  <ul>
+    <% @reviews.each do |review| %>
+      <li>
+        <strong>Rating:</strong> <%= review.rating %> / 5<br>
+        <%= review.content %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No reviews yet.</p>
+<% end %>
+
+<%= link_to "Add a review", new_restaurant_review_path(@restaurant) %><br>
+<%= link_to "Back to restaurants", restaurants_path %>
